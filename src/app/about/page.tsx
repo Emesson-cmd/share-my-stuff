@@ -4,7 +4,7 @@ export default function AboutPage() {
   return (
     <div className="container mx-auto p-4 h-full flex flex-col">
       <Title>About</Title>
-      <div className="container mx-auto p-4">
+      <div className="container mx-auto">
         <p className="mb-3">
           Share My Stuff is a simple app that allows you to share your stuff
           with other users.
