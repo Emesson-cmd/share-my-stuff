@@ -11,6 +11,7 @@ import {
   NavbarToggle,
 } from 'flowbite-react';
 import NavLinks from './NavLinks';
+import Link from 'next/link';
 
 export default async function Navbar() {
   const user = await getUserSession();
@@ -53,7 +54,9 @@ export default async function Navbar() {
               {user.email}
             </span>
           </DropdownHeader>
-          <DropdownItem>Settings</DropdownItem>
+          <Link href={`/settings/${user.id}`}>
+            <DropdownItem>Settings</DropdownItem>
+          </Link>
           <DropdownDivider />
           <ButtonLogout />
         </Dropdown>

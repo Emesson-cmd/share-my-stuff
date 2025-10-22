@@ -17,4 +17,8 @@ export const userService = {
   async findById(id: string) {
     return userRepository.findById(id);
   },
+
+  async update(id: string, name: string, email: string) {
+    return userRepository.update(id, { name, email });
+  },
 };

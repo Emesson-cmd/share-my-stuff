@@ -14,4 +14,8 @@ export const userRepository = {
 
   create: (data: { name: string; email: string }) =>
     prisma.user.create({ data }),
+
+  update: (id: string, data: { name: string; email: string }) => {
+    return prisma.user.update({ where: { id }, data });
+  },
 };
