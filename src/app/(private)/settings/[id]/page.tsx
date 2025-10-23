@@ -5,13 +5,15 @@ import SettingsForm from './components/SettingsForm';
 export default async function SettingsPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  if (!params.id) {
+  const { id } = await params;
+
+  if (!id) {
     return <div>User not found</div>;
   }
 
-  const user = await userRepository.findById(params.id);
+  const user = await userRepository.findById(id);
 
   if (!user) {
     return <div>User not found</div>;

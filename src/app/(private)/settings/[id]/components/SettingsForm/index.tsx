@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useFormState } from 'react-dom';
+import { useEffect, useState, useActionState } from 'react';
 import Title from '@/app/components/ui/Title';
 import { Button, Label, TextInput, Toast } from 'flowbite-react';
 import { HiCheck, HiX } from 'react-icons/hi';
@@ -12,7 +11,7 @@ export default function SettingsForm({
 }: {
   user: { id: string; name: string; email: string };
 }) {
-  const [state, formAction] = useFormState(updateUserAction, {});
+  const [state, formAction] = useActionState(updateUserAction, {});
   const [showToast, setShowToast] = useState(false);
 
   useEffect(() => {
@@ -24,11 +23,7 @@ export default function SettingsForm({
   return (
     <div>
       <Title>Settings</Title>
-      <form
-        className="flex max-w-md flex-col gap-4"
-        action={formAction}
-        encType="multipart/form-data"
-      >
+      <form className="flex max-w-md flex-col gap-4" action={formAction}>
         <input type="hidden" name="id" value={user.id} />
 
         <div>
@@ -54,7 +49,7 @@ export default function SettingsForm({
             name="email"
             type="email"
             placeholder="name@flowbite.com"
-            required
+            disabled
             defaultValue={user.email}
           />
         </div>
