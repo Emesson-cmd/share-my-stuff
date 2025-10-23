@@ -1,3 +1,24 @@
+## About this project
+
+This project is a simple Next.js application that uses the Google OAuth API to authenticate users and Prisma as the ORM to interact with a PostgreSQL database.
+
+The application was created using the following technologies:
+
+- Next.js as the React framework
+- Prisma as the ORM to interact with the PostgreSQL database
+- Google OAuth API for authentication
+- TypeScript as the programming language
+- ESLint as the linter
+- Prettier as the code formatter
+- Tailwind CSS as the CSS framework
+
+To configure the environment, create a `.env` file in the root of the project with the following variables:
+
+- `GOOGLE_CLIENT_ID`: the client ID of the Google OAuth API
+- `GOOGLE_CLIENT_SECRET`: the client secret of the Google OAuth API
+
+To configure the Google OAuth API, create a new OAuth client ID in the Google Cloud Console and copy the client ID and client secret into the `.env` file.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

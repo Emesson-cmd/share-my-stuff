@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { postService } from '@/services/postService';
 import Title from '@/app/components/ui/Title';
 import { getUserSession } from '@/lib/session';
+import { Button } from 'flowbite-react';
 
 export default async function NewPost() {
   const user = await getUserSession();
@@ -29,7 +30,7 @@ export default async function NewPost() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto p-4">
+    <div className="max-w-full w-lg mx-auto p-4">
       <Title>Create New Post</Title>
       <Form action={createPost} className="space-y-6">
         <div>
@@ -58,12 +59,9 @@ export default async function NewPost() {
             required
           />
         </div>
-        <button
-          type="submit"
-          className="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600"
-        >
+        <Button type="submit" className="w-full">
           Create Post
-        </button>
+        </Button>
       </Form>
     </div>
   );

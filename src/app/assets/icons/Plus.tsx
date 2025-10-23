@@ -1,4 +1,4 @@
-export default function Plus() {
+export default function Plus({ className }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -6,6 +6,7 @@ export default function Plus() {
       height="24"
       fill="none"
       viewBox="0 0 24 24"
+      className={className}
     >
       <path
         stroke="currentColor"
